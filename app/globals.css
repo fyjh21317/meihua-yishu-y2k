@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #39ff14;
+  --neon-green: #39ff14;
+  --neon-pink: #ff00ff;
+  --cyber-blue: #00ffff;
+  --matrix-dark: #003300;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-neon-green: var(--neon-green);
+  --color-neon-pink: var(--neon-pink);
+  --color-cyber-blue: var(--cyber-blue);
+  --font-vt323: var(--font-vt323);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-vt323), monospace;
+  letter-spacing: 0.05em;
+}
+
+/* Y2K Scanline Effect */
+.scanline {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.2) 50%,
+    rgba(0, 0, 0, 0.2)
+  );
+  background-size: 100% 4px;
+  animation: scroll 1500s linear infinite;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+/* CRT Flicker */
+@keyframes flicker {
+  0% {
+    opacity: 0.97;
+  }
+  5% {
+    opacity: 0.95;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  20% {
+    opacity: 0.99;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  35% {
+    opacity: 0.96;
+  }
+  40% {
+    opacity: 0.98;
+  }
+  45% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.99;
+  }
+  55% {
+    opacity: 0.93;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  65% {
+    opacity: 0.96;
+  }
+  70% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.97;
+  }
+  80% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.92;
+  }
+  90% {
+    opacity: 0.98;
+  }
+  95% {
+    opacity: 0.99;
+  }
+  100% {
+    opacity: 0.94;
+  }
+}
+
+/* Neon Glow Utilities */
+.text-neon-green {
+  text-shadow:
+    0 0 5px #39ff14,
+    0 0 10px #39ff14;
+}
+
+.text-neon-pink {
+  text-shadow:
+    0 0 5px #ff00ff,
+    0 0 10px #ff00ff;
+}
+
+.box-neon-green {
+  box-shadow:
+    0 0 5px #39ff14,
+    inset 0 0 5px #39ff14;
+  border: 1px solid #39ff14;
+}
+
+.box-neon-pink {
+  box-shadow:
+    0 0 5px #ff00ff,
+    inset 0 0 5px #ff00ff;
+  border: 1px solid #ff00ff;
 }
